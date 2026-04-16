@@ -1,0 +1,71 @@
+<h2>Agent Architecture Approaches</h2>
+<p class="subtitle">The most consequential design decision — pick one before we go deeper</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Single ReAct Agent + Tool Registry</h3>
+      <p>One LangChain agent with all tools registered — spatial, RAG, weather, scraping. Uses ReAct (Reason + Act) loop to decide which tools to call and in what order.</p>
+      <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Simplest to build</div>
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Fastest POC</div>
+        <div style="background: #1f0d0d; border: 1px solid #7f1d1d; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #fca5a5;">Gets confused with 15+ tools</div>
+        <div style="background: #1f0d0d; border: 1px solid #7f1d1d; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #fca5a5;">Hard to debug complex queries</div>
+      </div>
+      <p style="margin-top: 10px; font-size: 12px; color: #9ca3af; font-style: italic;">Good for: proving the concept fast. Starts to strain once tool count grows past ~10.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Multi-Agent Coordinator ⭐ Recommended</h3>
+      <p>A coordinator agent routes to specialized sub-agents, each with a focused tool set. Builds on the pattern already in the existing codebase.</p>
+      <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <div style="background: #0d1a3a; border: 1px solid #1e3a8a; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #93c5fd;">Spatial Agent — terrain, elevation, PostGIS queries</div>
+        <div style="background: #0d1a3a; border: 1px solid #1e3a8a; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #93c5fd;">Knowledge Agent — RAG over harvest/reg docs</div>
+        <div style="background: #0d1a3a; border: 1px solid #1e3a8a; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #93c5fd;">Weather Agent — forecasts, season/moon context</div>
+        <div style="background: #0d1a3a; border: 1px solid #1e3a8a; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #93c5fd;">Trip Planner Agent — orchestrates the others</div>
+      </div>
+      <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Each agent is focused + debuggable</div>
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Scales cleanly — add agents, not tools</div>
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Matches existing codebase pattern</div>
+        <div style="background: #1f0d0d; border: 1px solid #7f1d1d; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #fca5a5;">More upfront structure</div>
+      </div>
+      <p style="margin-top: 10px; font-size: 12px; color: #9ca3af; font-style: italic;">Good for: this project's full scope. Costs a little more setup, pays off immediately when you add species/states.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>B + Async Job Queue for Data Pipeline</h3>
+      <p>Everything from B, plus a separate async worker layer (ARQ or Celery) for the scraping and vectorization jobs. The agent system stays real-time; data ingestion runs in the background on schedule.</p>
+      <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <div style="background: #1a1a0d; border: 1px solid #713f12; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #fde68a;">Real-time API (FastAPI)</div>
+        <div style="background: #1a1a0d; border: 1px solid #713f12; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #fde68a;">Async Workers (ARQ)</div>
+        <div style="background: #1a1a0d; border: 1px solid #713f12; border-radius: 5px; padding: 5px 9px; font-size: 11px; color: #fde68a;">Scheduled scraping (APScheduler)</div>
+      </div>
+      <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Most production-ready</div>
+        <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #74c69d;">Scraping never blocks agent responses</div>
+        <div style="background: #1f0d0d; border: 1px solid #7f1d1d; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #fca5a5;">Redis required for job queue</div>
+        <div style="background: #1f0d0d; border: 1px solid #7f1d1d; border-radius: 5px; padding: 6px 10px; font-size: 11px; color: #fca5a5;">Slower to reach working POC</div>
+      </div>
+      <p style="margin-top: 10px; font-size: 12px; color: #9ca3af; font-style: italic;">Good for: when you're ready to deploy and need nightly data refreshes. Premature for POC.</p>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top: 20px; padding: 14px 18px; background: #0f172a; border: 1px solid #334155; border-radius: 8px;">
+  <div class="label" style="color: #94a3b8; margin-bottom: 6px;">My recommendation</div>
+  <p style="font-size: 13px; color: #cbd5e1; margin: 0;">
+    Start with <strong style="color: #a5b4fc;">B</strong> for the POC — multi-agent coordinator gives you the right structure without the async infra overhead.
+    When you're ready to deploy, upgrade the data pipeline to <strong style="color: #fde68a;">C</strong> by adding ARQ workers alongside the existing agents.
+    The two phases compose cleanly.
+  </p>
+</div>

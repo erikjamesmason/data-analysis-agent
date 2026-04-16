@@ -1,0 +1,129 @@
+<h2>Frontend / UX Layout</h2>
+<p class="subtitle">Two entry points, one map canvas — query and trip planner share the same spatial view</p>
+
+<div style="max-width: 960px; margin: 0 auto;">
+
+  <!-- App shell mockup -->
+  <div class="mockup" style="margin-bottom: 20px;">
+    <div class="mockup-header">App Shell — Map Explorer Mode</div>
+    <div class="mockup-body" style="padding: 0; overflow: hidden;">
+
+      <!-- Top nav -->
+      <div style="background: #0f172a; border-bottom: 1px solid #1e293b; padding: 10px 16px; display: flex; align-items: center; gap: 16px;">
+        <div style="color: #e2e8f0; font-weight: 700; font-size: 14px;">&#9650; HighCountry</div>
+        <div style="display: flex; gap: 2px; background: #1e293b; border-radius: 6px; padding: 2px;">
+          <div style="background: #3b5bdb; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; cursor: pointer;">Map Explorer</div>
+          <div style="color: #64748b; font-size: 11px; padding: 4px 10px; cursor: pointer;">Trip Planner</div>
+        </div>
+        <div style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
+          <div style="background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 4px 12px; font-size: 11px; color: #94a3b8;">Oregon ▾</div>
+          <div style="background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 4px 12px; font-size: 11px; color: #94a3b8;">Elk ▾</div>
+          <div style="width: 28px; height: 28px; background: #334155; border-radius: 50%;"></div>
+        </div>
+      </div>
+
+      <!-- Main area -->
+      <div style="display: flex; height: 420px;">
+
+        <!-- Map (main) -->
+        <div style="flex: 1; background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3d 30%, #4a7c59 60%, #6b9e78 80%, #8fbc8f 100%); position: relative; overflow: hidden;">
+
+          <!-- Fake terrain texture -->
+          <div style="position: absolute; inset: 0; opacity: 0.15;" style="background-image: repeating-linear-gradient(45deg, #000 0px, #000 1px, transparent 0px, transparent 50%);"></div>
+
+          <!-- Hunt unit overlay hint -->
+          <div style="position: absolute; top: 40px; left: 60px; width: 160px; height: 110px; border: 2px solid rgba(99,179,237,0.7); background: rgba(99,179,237,0.1); border-radius: 4px;">
+            <div style="position: absolute; top: -18px; left: 4px; font-size: 9px; color: #93c5fd; background: rgba(0,0,0,0.6); padding: 2px 5px; border-radius: 3px;">Unit 74 — Wallowa</div>
+          </div>
+          <div style="position: absolute; top: 100px; left: 180px; width: 120px; height: 80px; border: 2px solid rgba(99,179,237,0.4); background: rgba(99,179,237,0.05); border-radius: 4px;">
+            <div style="position: absolute; top: -18px; left: 4px; font-size: 9px; color: #93c5fd; background: rgba(0,0,0,0.6); padding: 2px 5px; border-radius: 3px;">Unit 75</div>
+          </div>
+
+          <!-- N-facing slope highlight -->
+          <div style="position: absolute; top: 55px; left: 75px; width: 60px; height: 45px; background: rgba(139,92,246,0.35); border-radius: 3px;">
+            <div style="position: absolute; bottom: -16px; left: 0; font-size: 8px; color: #c4b5fd; white-space: nowrap;">N-facing 6-8k ft</div>
+          </div>
+
+          <!-- Water points -->
+          <div style="position: absolute; top: 88px; left: 110px; width: 7px; height: 7px; background: #38bdf8; border-radius: 50; border: 1px solid white;"></div>
+          <div style="position: absolute; top: 70px; left: 95px; width: 7px; height: 7px; background: #38bdf8; border-radius: 50%; border: 1px solid white;"></div>
+
+          <!-- Map controls -->
+          <div style="position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px;">
+            <div style="background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 4px; padding: 5px 8px; font-size: 11px; color: #94a3b8; cursor: pointer;">+ Layers</div>
+            <div style="background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 4px; padding: 5px 8px; font-size: 11px; color: #94a3b8; cursor: pointer;">Draw AOI</div>
+            <div style="background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 4px; padding: 5px 8px; font-size: 11px; color: #94a3b8; cursor: pointer;">3D Terrain</div>
+          </div>
+
+          <!-- Legend -->
+          <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(15,23,42,0.85); border: 1px solid #334155; border-radius: 5px; padding: 7px 10px;">
+            <div style="font-size: 9px; color: #94a3b8; margin-bottom: 4px;">Active layers</div>
+            <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 2px;"><div style="width: 10px; height: 10px; background: rgba(99,179,237,0.5); border: 1px solid #93c5fd;"></div><span style="font-size: 9px; color: #cbd5e1;">Hunt units</span></div>
+            <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 2px;"><div style="width: 10px; height: 10px; background: rgba(139,92,246,0.4);"></div><span style="font-size: 9px; color: #cbd5e1;">N-facing slope</span></div>
+            <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 8px; height: 8px; background: #38bdf8; border-radius: 50%;"></div><span style="font-size: 9px; color: #cbd5e1;">Water</span></div>
+          </div>
+        </div>
+
+        <!-- Right panel -->
+        <div style="width: 300px; background: #0f172a; border-left: 1px solid #1e293b; display: flex; flex-direction: column;">
+
+          <!-- Query input -->
+          <div style="padding: 10px; border-bottom: 1px solid #1e293b;">
+            <div style="background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 7px 10px; font-size: 11px; color: #64748b;">
+              Ask anything about this area...
+            </div>
+          </div>
+
+          <!-- Agent response stream -->
+          <div style="flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+            <div style="background: #1e293b; border-radius: 6px; padding: 8px 10px;">
+              <div style="font-size: 9px; color: #748ffc; margin-bottom: 4px; font-weight: 600;">Spatial Agent</div>
+              <div style="font-size: 10px; color: #cbd5e1; line-height: 1.5;">Unit 74 has 38% north-facing slopes between 6,000–8,200 ft. Mean elevation 7,140 ft. 3 perennial water sources identified.</div>
+            </div>
+            <div style="background: #1e293b; border-radius: 6px; padding: 8px 10px;">
+              <div style="font-size: 9px; color: #818cf8; margin-bottom: 4px; font-weight: 600;">Knowledge Agent</div>
+              <div style="font-size: 10px; color: #cbd5e1; line-height: 1.5;">2023 harvest report: 22% success rate, 847 tags issued. Herd trending up 4% YoY since 2019.</div>
+            </div>
+            <div style="background: #1e293b; border-radius: 6px; padding: 8px 10px;">
+              <div style="font-size: 9px; color: #fb923c; margin-bottom: 4px; font-weight: 600;">Weather Agent</div>
+              <div style="font-size: 10px; color: #cbd5e1; line-height: 1.5;">Oct 12–14 looks favorable: 28°F overnight, clear, waxing gibbous moon. Early rut movement likely.</div>
+            </div>
+          </div>
+
+          <!-- Quick stats bar -->
+          <div style="padding: 8px 10px; border-top: 1px solid #1e293b; display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="text-align: center;">
+              <div style="font-size: 14px; font-weight: 700; color: #52b788;">22%</div>
+              <div style="font-size: 9px; color: #64748b;">success</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 14px; font-weight: 700; color: #748ffc;">7,140</div>
+              <div style="font-size: 9px; color: #64748b;">avg elev (ft)</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 14px; font-weight: 700; color: #fb923c;">38%</div>
+              <div style="font-size: 9px; color: #64748b;">N-facing</div>
+            </div>
+            <div style="text-align: center;">
+              <div style="font-size: 14px; font-weight: 700; color: #38bdf8;">3</div>
+              <div style="font-size: 9px; color: #64748b;">water sources</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trip planner note -->
+  <div style="background: #1a2744; border: 1px solid #3b5bdb; border-radius: 8px; padding: 14px;">
+    <div class="label" style="color: #748ffc; margin-bottom: 8px;">Trip Planner Mode (same layout, different panel)</div>
+    <div style="font-size: 12px; color: #9ca3af; line-height: 1.6;">
+      Switching to Trip Planner replaces the right panel with a guided flow: species → state → season/dates → draw type → preferences (public land only, max miles from road, etc.).<br>
+      The Trip Planner Agent runs, ranks matching units, populates the map with scored unit polygons, and generates a structured report in the panel below.
+      <br><br>
+      <strong style="color: #e2e8f0;">The map canvas is always the output</strong> — both modes write GeoJSON layers to the same Mapbox instance.
+    </div>
+  </div>
+
+</div>

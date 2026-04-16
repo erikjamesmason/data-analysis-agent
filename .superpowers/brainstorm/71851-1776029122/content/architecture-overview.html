@@ -1,0 +1,97 @@
+<h2>High-Level Architecture</h2>
+<p class="subtitle">How the major subsystems connect — big game focus, designed to scale</p>
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 900px; margin: 0 auto;">
+
+  <!-- Frontend -->
+  <div style="background: #1a2744; border: 1px solid #3b5bdb; border-radius: 10px; padding: 20px;">
+    <div class="label" style="color: #748ffc; margin-bottom: 10px;">Frontend — React + Mapbox GL JS</div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <div style="background: #0d1b3e; border: 1px solid #364fc7; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #a5b4fc; font-size: 13px; font-weight: 600;">Map Explorer</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Browse + query overlay<br>Terrain / slope aspect<br>Hunt unit polygons</div>
+      </div>
+      <div style="background: #0d1b3e; border: 1px solid #364fc7; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #a5b4fc; font-size: 13px; font-weight: 600;">Trip Planner</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Species + state + dates<br>Generates map + report<br>Agent-driven workflow</div>
+      </div>
+      <div style="background: #0d1b3e; border: 1px solid #364fc7; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #a5b4fc; font-size: 13px; font-weight: 600;">Chat / Query Layer</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Natural language input<br>Streams agent output<br>Updates map in real time</div>
+      </div>
+      <div style="background: #0d1b3e; border: 1px solid #364fc7; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #a5b4fc; font-size: 13px; font-weight: 600;">Turf.js (client)</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Buffers, intersections<br>Point-in-polygon<br>Interactive spatial ops</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: #4b5563; font-size: 20px;">↕ REST / WebSocket</div>
+
+  <!-- Backend -->
+  <div style="background: #1a2e1a; border: 1px solid #2d6a4f; border-radius: 10px; padding: 20px;">
+    <div class="label" style="color: #52b788; margin-bottom: 10px;">Backend — Python + FastAPI</div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #74c69d; font-size: 13px; font-weight: 600;">Agent Orchestrator</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">LangChain agents<br>Tool dispatch router<br>RAG query pipeline</div>
+      </div>
+      <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #74c69d; font-size: 13px; font-weight: 600;">Scraping Pipeline</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">ODFW / IDFG / AZGFD<br>Harvest reports + surveys<br>Regulation booklets</div>
+      </div>
+      <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #74c69d; font-size: 13px; font-weight: 600;">Spatial Tools</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Rasterio / GDAL (DEM)<br>Shapely / GeoPandas<br>ArcGIS REST (viewshed)</div>
+      </div>
+      <div style="background: #0d1f0d; border: 1px solid #1b4332; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 140px;">
+        <div style="color: #74c69d; font-size: 13px; font-weight: 600;">Weather / Behavior</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">OpenMeteo / NWS API<br>Moon phase, rut timing<br>Migration corridors</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: #4b5563; font-size: 20px;">↕</div>
+
+  <!-- Data Layer -->
+  <div style="background: #2a1a0e; border: 1px solid #92400e; border-radius: 10px; padding: 20px;">
+    <div class="label" style="color: #fb923c; margin-bottom: 10px;">Data Layer</div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <div style="background: #1c0f05; border: 1px solid #78350f; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 160px;">
+        <div style="color: #fdba74; font-size: 13px; font-weight: 600;">PostGIS</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Hunt unit polygons<br>Access roads / trailheads<br>Habitat overlays</div>
+      </div>
+      <div style="background: #1c0f05; border: 1px solid #78350f; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 160px;">
+        <div style="color: #fdba74; font-size: 13px; font-weight: 600;">pgvector (same DB)</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Vectorized docs<br>Harvest reports<br>Regulations / surveys</div>
+      </div>
+      <div style="background: #1c0f05; border: 1px solid #78350f; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 160px;">
+        <div style="color: #fdba74; font-size: 13px; font-weight: 600;">DEM / Raster Store</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">USGS 3DEP elevation<br>Pre-computed slope/aspect<br>Stored as GeoTIFF / COG</div>
+      </div>
+      <div style="background: #1c0f05; border: 1px solid #78350f; border-radius: 6px; padding: 10px 14px; flex: 1; min-width: 160px;">
+        <div style="color: #fdba74; font-size: 13px; font-weight: 600;">Redis (cache)</div>
+        <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">Weather responses<br>Agent session state<br>Map tile caching</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External APIs note -->
+  <div style="background: #1a1a2e; border: 1px solid #4c1d95; border-radius: 10px; padding: 16px 20px;">
+    <div class="label" style="color: #a78bfa; margin-bottom: 8px;">External Services (Agent Tools)</div>
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; color: #9ca3af; font-size: 12px;">
+      <span>USGS 3DEP (elevation)</span>
+      <span>OpenMeteo / NWS (weather)</span>
+      <span>ArcGIS REST (viewshed, watershed)</span>
+      <span>ODFW / IDFG / AZGFD (regulations)</span>
+      <span>USFS / BLM (land boundaries)</span>
+    </div>
+  </div>
+
+</div>
+
+<p style="color: #6b7280; font-size: 12px; text-align: center; margin-top: 16px;">
+  PostGIS + pgvector in one database = spatial queries and semantic search with a single connection. Designed for mobile API reuse from day one.
+</p>

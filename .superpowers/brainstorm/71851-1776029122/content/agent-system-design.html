@@ -1,0 +1,113 @@
+<h2>Agent System Design</h2>
+<p class="subtitle">Multi-agent coordinator — each agent focused, coordinator routes</p>
+
+<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+
+  <!-- User entry points -->
+  <div style="display: flex; gap: 12px;">
+    <div style="flex: 1; background: #1a2744; border: 1px solid #3b5bdb; border-radius: 8px; padding: 14px; text-align: center;">
+      <div style="color: #748ffc; font-size: 12px; font-weight: 600; margin-bottom: 4px;">ENTRY POINT 1</div>
+      <div style="color: #e2e8f0; font-size: 13px;">Map Explorer + Query</div>
+      <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">"Show north-facing slopes<br>in Wallowa unit, 6-8k ft"</div>
+    </div>
+    <div style="flex: 1; background: #1a2744; border: 1px solid #3b5bdb; border-radius: 8px; padding: 14px; text-align: center;">
+      <div style="color: #748ffc; font-size: 12px; font-weight: 600; margin-bottom: 4px;">ENTRY POINT 2</div>
+      <div style="color: #e2e8f0; font-size: 13px;">Trip Planner</div>
+      <div style="color: #6b7280; font-size: 11px; margin-top: 4px;">"Plan an elk hunt in Oregon,<br>October, rifle season"</div>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: #4b5563; font-size: 18px;">↓ WebSocket stream</div>
+
+  <!-- Coordinator -->
+  <div style="background: #2d1b69; border: 2px solid #7c3aed; border-radius: 10px; padding: 16px; text-align: center;">
+    <div style="color: #c4b5fd; font-size: 14px; font-weight: 700; margin-bottom: 6px;">Coordinator Agent</div>
+    <div style="color: #9ca3af; font-size: 12px;">Parses intent → builds execution plan → routes to sub-agents → synthesizes final response</div>
+    <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+      <span style="background: #3b0764; border: 1px solid #6d28d9; border-radius: 4px; padding: 3px 8px; font-size: 11px; color: #ddd6fe;">Claude claude-sonnet-4-6</span>
+      <span style="background: #3b0764; border: 1px solid #6d28d9; border-radius: 4px; padding: 3px 8px; font-size: 11px; color: #ddd6fe;">Streaming output</span>
+      <span style="background: #3b0764; border: 1px solid #6d28d9; border-radius: 4px; padding: 3px 8px; font-size: 11px; color: #ddd6fe;">Parallel sub-agent calls</span>
+    </div>
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: #4b5563; font-size: 18px;">↓ routes to one or more</div>
+
+  <!-- Sub-agents -->
+  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+
+    <div style="background: #1a2e1a; border: 1px solid #2d6a4f; border-radius: 8px; padding: 14px;">
+      <div style="color: #52b788; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Spatial Agent</div>
+      <div style="color: #9ca3af; font-size: 11px; line-height: 1.6;">
+        Tools:<br>
+        • <code style="color: #6ee7b7;">get_terrain_profile</code> — elevation/slope/aspect for polygon<br>
+        • <code style="color: #6ee7b7;">query_hunt_units</code> — PostGIS spatial filter<br>
+        • <code style="color: #6ee7b7;">compute_viewshed</code> — ArcGIS REST call<br>
+        • <code style="color: #6ee7b7;">find_water_sources</code> — springs/streams within unit<br>
+        • <code style="color: #6ee7b7;">get_access_roads</code> — USFS road network query
+      </div>
+    </div>
+
+    <div style="background: #1a1a2e; border: 1px solid #312e81; border-radius: 8px; padding: 14px;">
+      <div style="color: #818cf8; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Knowledge Agent (RAG)</div>
+      <div style="color: #9ca3af; font-size: 11px; line-height: 1.6;">
+        Tools:<br>
+        • <code style="color: #a5b4fc;">query_harvest_reports</code> — success rates, herd trends<br>
+        • <code style="color: #a5b4fc;">query_regulations</code> — seasons, legal methods, unit rules<br>
+        • <code style="color: #a5b4fc;">query_population_surveys</code> — ODFW/IDFG/AZGFD data<br>
+        • <code style="color: #a5b4fc;">get_trophy_data</code> — historical quality by unit<br>
+        • <code style="color: #a5b4fc;">compare_units</code> — cross-unit analysis from vectors
+      </div>
+    </div>
+
+    <div style="background: #2a1a0e; border: 1px solid #92400e; border-radius: 8px; padding: 14px;">
+      <div style="color: #fb923c; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Weather + Behavior Agent</div>
+      <div style="color: #9ca3af; font-size: 11px; line-height: 1.6;">
+        Tools:<br>
+        • <code style="color: #fdba74;">get_forecast</code> — OpenMeteo 7-day for location<br>
+        • <code style="color: #fdba74;">get_moon_phase</code> — phase + solunar rating<br>
+        • <code style="color: #fdba74;">get_rut_timing</code> — species/lat/elevation model<br>
+        • <code style="color: #fdba74;">get_migration_window</code> — historical corridor + timing<br>
+        • <code style="color: #fdba74;">get_feed_patterns</code> — seasonal food sources by region
+      </div>
+    </div>
+
+    <div style="background: #1a2a1a; border: 1px solid #14532d; border-radius: 8px; padding: 14px;">
+      <div style="color: #86efac; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Trip Planner Agent</div>
+      <div style="color: #9ca3af; font-size: 11px; line-height: 1.6;">
+        Tools:<br>
+        • <code style="color: #bbf7d0;">rank_units</code> — score units by user criteria<br>
+        • <code style="color: #bbf7d0;">build_itinerary</code> — camp/access/hunt day schedule<br>
+        • <code style="color: #bbf7d0;">check_draw_odds</code> — tag availability + point requirements<br>
+        • <code style="color: #bbf7d0;">generate_map_layers</code> — package spatial output for UI<br>
+        • <code style="color: #bbf7d0;">save_trip</code> — persist to DB (post-auth)
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Arrow -->
+  <div style="text-align: center; color: #4b5563; font-size: 18px;">↓</div>
+
+  <!-- Output -->
+  <div style="background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 14px; display: flex; gap: 12px; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 120px; text-align: center;">
+      <div style="color: #94a3b8; font-size: 11px; font-weight: 600;">Map Layers</div>
+      <div style="color: #64748b; font-size: 10px;">GeoJSON features<br>pushed to Mapbox</div>
+    </div>
+    <div style="flex: 1; min-width: 120px; text-align: center;">
+      <div style="color: #94a3b8; font-size: 11px; font-weight: 600;">Streamed Text</div>
+      <div style="color: #64748b; font-size: 10px;">Agent reasoning<br>visible in chat</div>
+    </div>
+    <div style="flex: 1; min-width: 120px; text-align: center;">
+      <div style="color: #94a3b8; font-size: 11px; font-weight: 600;">Trip Report</div>
+      <div style="color: #64748b; font-size: 10px;">Structured summary<br>unit + timing + access</div>
+    </div>
+    <div style="flex: 1; min-width: 120px; text-align: center;">
+      <div style="color: #94a3b8; font-size: 11px; font-weight: 600;">Saved Plan</div>
+      <div style="color: #64748b; font-size: 10px;">Persisted to DB<br>(post-auth feature)</div>
+    </div>
+  </div>
+
+</div>
