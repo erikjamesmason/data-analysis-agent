@@ -1,0 +1,106 @@
+<h2>Build Phases</h2>
+<p class="subtitle">Incremental milestones — each phase is a working, testable system</p>
+
+<div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;">
+
+  <!-- Phase 0 -->
+  <div style="background: #1a1a2e; border: 1px solid #312e81; border-radius: 10px; padding: 16px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="background: #312e81; color: #a5b4fc; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">Phase 0 — Foundation</div>
+      <div style="color: #4b5563; font-size: 11px;">Local dev environment · docker compose up and it works</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+      <div style="background: #0d0d1f; border-radius: 6px; padding: 10px;">
+        <div style="color: #818cf8; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Repo + Tooling</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">uv + pyproject.toml<br>React + Vite frontend<br>docker compose (postgres, redis)<br>ruff + pyright configured</div>
+      </div>
+      <div style="background: #0d0d1f; border-radius: 6px; padding: 10px;">
+        <div style="color: #818cf8; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Database</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Postgres + PostGIS + pgvector<br>Alembic migrations<br>Hunt unit schema<br>Vector collections schema</div>
+      </div>
+      <div style="background: #0d0d1f; border-radius: 6px; padding: 10px;">
+        <div style="color: #818cf8; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Map Shell</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Mapbox GL JS mounted<br>Oregon basemap + 3D terrain<br>Hunt unit polygons loading<br>Layer toggle UI</div>
+      </div>
+    </div>
+    <div style="margin-top: 8px; font-size: 10px; color: #4b5563; font-style: italic;">✓ Done when: map loads with Oregon hunt units, DB is up, repo is clean</div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div style="background: #1a2e1a; border: 1px solid #2d6a4f; border-radius: 10px; padding: 16px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="background: #1b4332; color: #52b788; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">Phase 1 — POC Core Loop</div>
+      <div style="color: #4b5563; font-size: 11px;">Working agent + RAG + terrain for Oregon elk</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+      <div style="background: #0d1f0d; border-radius: 6px; padding: 10px;">
+        <div style="color: #52b788; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Data Ingestion</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Scrape ODFW harvest reports<br>ODFW regulation booklet (PDF)<br>Chunk + embed → pgvector<br>USGS 3DEP for Oregon DEM</div>
+      </div>
+      <div style="background: #0d1f0d; border-radius: 6px; padding: 10px;">
+        <div style="color: #52b788; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Agent System</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Coordinator + Spatial Agent<br>Knowledge Agent (Harvest/Regs)<br>FastAPI WebSocket endpoint<br>Tool dispatch router</div>
+      </div>
+      <div style="background: #0d1f0d; border-radius: 6px; padding: 10px;">
+        <div style="color: #52b788; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Frontend</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Query input → agent stream<br>Agent responses in panel<br>GeoJSON layers on map<br>Slope/aspect overlay</div>
+      </div>
+    </div>
+    <div style="margin-top: 8px; font-size: 10px; color: #4b5563; font-style: italic;">✓ Done when: "show elk units in Oregon with high success rates and north-facing terrain" returns map layers + streamed analysis</div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div style="background: #2a1a0e; border: 1px solid #92400e; border-radius: 10px; padding: 16px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="background: #451a03; color: #fb923c; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">Phase 2 — Full Intelligence Layer</div>
+      <div style="color: #4b5563; font-size: 11px;">All 3 states · weather · biology · trip planner</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+      <div style="background: #1c0f05; border-radius: 6px; padding: 10px;">
+        <div style="color: #fb923c; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Expand Data</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Add IDFG + AZGFD ingestion<br>Biology knowledge base<br>USFS / BLM land layers<br>Deer + pronghorn added</div>
+      </div>
+      <div style="background: #1c0f05; border-radius: 6px; padding: 10px;">
+        <div style="color: #fb923c; font-size: 10px; font-weight: 600; margin-bottom: 4px;">New Agents</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Weather Agent (OpenMeteo)<br>Biology Sub-Agent<br>Scraper Sub-Agent<br>Trip Planner Agent</div>
+      </div>
+      <div style="background: #1c0f05; border-radius: 6px; padding: 10px;">
+        <div style="color: #fb923c; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Frontend</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Trip Planner panel + flow<br>State / species filters<br>Unit comparison view<br>Weather widget on map</div>
+      </div>
+    </div>
+    <div style="margin-top: 8px; font-size: 10px; color: #4b5563; font-style: italic;">✓ Done when: full trip plan generated for any big game species in OR/ID/AZ with terrain + weather + harvest intelligence</div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div style="background: #1a2744; border: 1px solid #3b5bdb; border-radius: 10px; padding: 16px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <div style="background: #1e3a8a; color: #93c5fd; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">Phase 3 — Deploy + Auth</div>
+      <div style="color: #4b5563; font-size: 11px;">Cloud deployment · async pipeline · user accounts</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+      <div style="background: #0d1b3e; border-radius: 6px; padding: 10px;">
+        <div style="color: #93c5fd; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Async Pipeline (B→C)</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">ARQ workers + Redis queue<br>Nightly scrape scheduler<br>Incremental re-vectorization<br>Pipeline monitoring</div>
+      </div>
+      <div style="background: #0d1b3e; border-radius: 6px; padding: 10px;">
+        <div style="color: #93c5fd; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Auth + Persistence</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">OAuth (Google / Apple)<br>Saved trips + plans<br>User preferences<br>Trip sharing (optional)</div>
+      </div>
+      <div style="background: #0d1b3e; border-radius: 6px; padding: 10px;">
+        <div style="color: #93c5fd; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Cloud Deploy</div>
+        <div style="color: #6b7280; font-size: 10px; line-height: 1.6;">Fly.io (API + workers)<br>Supabase or managed Postgres<br>Cloudflare (CDN + R2 for rasters)<br>GH Actions CI/CD</div>
+      </div>
+    </div>
+    <div style="margin-top: 8px; font-size: 10px; color: #4b5563; font-style: italic;">✓ Done when: accessible from any device, data refreshes nightly, trips persist across sessions</div>
+  </div>
+
+  <!-- Phase 4 hint -->
+  <div style="background: #0f172a; border: 1px dashed #334155; border-radius: 10px; padding: 14px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="background: #1e293b; color: #64748b; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;">Phase 4 — Scale (future)</div>
+      <div style="color: #4b5563; font-size: 11px;">Small game · waterfowl · fishing · mobile app · ArcGIS advanced spatial</div>
+    </div>
+  </div>
+
+</div>
